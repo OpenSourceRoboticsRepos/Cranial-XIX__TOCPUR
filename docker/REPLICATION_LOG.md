@@ -87,7 +87,8 @@ Comparison with the paper (Fig. 5, 120 graphs per H, 1000 s limit; values read f
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2021/repos/Cranial-XIX__TOCPUR
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/Cranial-XIX__TOCPUR.git
+cd Cranial-XIX__TOCPUR
 docker build --progress=plain -t osrr/cranial-xix__tocpur:demo .
 docker run --rm --name osrr_tocpur osrr/cranial-xix__tocpur:demo
 # larger subset / upstream time limit, outputs copied to ./out:
