@@ -31,3 +31,10 @@ matplotlib, seaborn.
 - `docker/run_main.py`: wrapper calling upstream `main.main()`; env `TOCPUR_MAX_SECONDS` caps the per-solve MIP time limit (monkeypatches `mip.Model.optimize`).
 - `docker/run_demo.sh` (default CMD): reduced benchmark (env `DEMO_H`, `DEMO_SEEDS`, `DEMO_METHODS`, `DEMO_JOBS`, `TOCPUR_MAX_SECONDS`, `OUT_DIR`), then `docker/report.py` (per-instance + per-horizon table), upstream `summary.py` and `plot.py`; prints `[demo] RESULT: PASS|FAIL`.
 - Build/run: `docker build -t osrr/cranial-xix__tocpur:demo . && docker run --rm --name osrr_tocpur osrr/cranial-xix__tocpur:demo`
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/cranial-xix__tocpur:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/cranial-xix__tocpur:demo osrr/cranial-xix__tocpur:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
