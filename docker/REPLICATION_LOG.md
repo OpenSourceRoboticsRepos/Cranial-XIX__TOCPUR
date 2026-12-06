@@ -10,17 +10,17 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/run_demo.sh, docker/run_main.py, docker/report.py
 base_image: python:3.8-slim-bullseye
-gpu_required: no
+gpu_required: "no"
 data: synthetic (random graphs generated from the seed, as in the paper's benchmark)
-demo: reduced paper benchmark: greedy / TOP MIP / TOCP MIP on 10 random instances (H in {2,4}, seeds 1-5, CBC capped at 60 s per solve), then upstream summary.py and plot.py (exp.pdf)
+demo: "reduced paper benchmark: greedy / TOP MIP / TOCP MIP on 10 random instances (H in {2,4}, seeds 1-5, CBC capped at 60 s per solve), then upstream summary.py and plot.py (exp.pdf)"
 run_command: docker build -t osrr/cranial-xix__tocpur:demo . && docker run --rm --name osrr_tocpur osrr/cranial-xix__tocpur:demo
 result: success
-result_detail: 30 runs in 10.5 min (3 jobs); avg uncollected reward/day on all-finished instances H=2: greedy 0.79, TOP 0.32, TOCP 0.30; H=4: greedy 1.34, TOP 0.46, TOCP 0.21; TOP unfinished 2/5 per H, TOCP 0/5; summary.npy + exp.pdf produced; [demo] RESULT: PASS
+result_detail: "30 runs in 10.5 min (3 jobs); avg uncollected reward/day on all-finished instances H=2: greedy 0.79, TOP 0.32, TOCP 0.30; H=4: greedy 1.34, TOP 0.46, TOCP 0.21; TOP unfinished 2/5 per H, TOCP 0/5; summary.npy + exp.pdf produced; [demo] RESULT: PASS"
 fixes: none needed for the code; python-mip pinned to 1.13.0 (bundled open-source CBC, no Gurobi/CPLEX); MIP limit capped 1000 s -> 60 s via a wrapper monkeypatching mip.Model.optimize; matplotlib Agg backend for headless plot.py
 image_size: 566 MB
 build_minutes: 2
 work_minutes: 45
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
